@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "sigkill_attempts_log": [
+    {
+      "attempt": 1,
+      "returncode": -9,
+      "orphan_disks": 1,
+      "orphan_points": 1,
+      "orphan_vms": 0,
+      "stderr_tail": ""
+    }
+  ],
+  "sigkill_test": {
+    "attempt": 1,
+    "sigkill_returncode": -9,
+    "partial_chunk_files_on_disk_at_kill": 6,
+    "commit_markers_visible_after_kill": 0,
+    "orphans_left_by_sigkill": {
+      "disks_by_role": {
+        "copy": 1
+      },
+      "points": 1,
+      "mover_vms": 0
+    },
+    "dry_run_preserved_all_orphans": true,
+    "reconcile_removed_all_orphans": true,
+    "remaining_after_cleanup": {
+      "disks": [],
+      "machines": [],
+      "points": []
+    },
+    "gc_result": {
+      "committed_snapshots": 0,
+      "referenced_chunks": 0,
+      "candidate_chunks": 0,
+      "candidate_bytes": 0,
+      "skipped_recent_chunks": 6,
+      "orphan_manifests_cleaned": 0,
+      "deleted_chunks": 0,
+      "reclaimed_bytes": 0,
+      "applied": true
+    },
+    "source_vm_still_running": true
+  },
+  "post_chaos_clean_backup": {
+    "snapshot_id": "b50189634d6b4c9985c39d1bafb7e6e3",
+    "wall_seconds": 25.293,
+    "verified": true
+  },
+  "tamper_test": {
+    "tampered_chunk": "ed0174650def69388351063a33e1f6e02f676debf0c3bc940deabecd6f821dcd",
+    "verify_rejected_tampered": true,
+    "verify_rc_tampered": 1,
+    "restore_rejected_tampered": true,
+    "restore_rc_tampered": 1,
+    "tampered_vms_created": 0,
+    "orphan_target_disks_after_failed_restore": 0,
+    "verify_passes_after_replica_heal": true,
+    "verify_error_sample": "CryptoError: chunk authentication tag invalid (tampered or wrong key)",
+    "restore_error_sample": "CryptoError: chunk authentication tag invalid (tampered or wrong key)"
+  },
+  "fixture_vm_remaining": [],
+  "cleanup_notes": []
+}

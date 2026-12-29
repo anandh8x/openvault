@@ -1,0 +1,78 @@
+{
+  "environment": "Two independent Virtax 0.1.26 clusters (build 8879778c328afbbf, rules 14) on separate KVM hosts; public IPs and SSH aliases redacted.",
+  "passed": true,
+  "total_wall_seconds": 150.21,
+  "step1_a_backup_and_destroy": {
+    "snapshot_id": "5c0f1fcb2fc64b788f3491023ce0e1ef",
+    "marker": "DR-MARKER-B1CD7D6E",
+    "secret_hex": "43524f53532d434c55535445522d5345435245542d50524f4f463a44522d4d41524b45522d42314344374436450a",
+    "deleted_source_vm": "mch_d9a4ded49ee935f7112e",
+    "deleted_source_disks": [
+      "dsk_90ec8368c21954dd3155"
+    ],
+    "source_vm_missing_on_a": true,
+    "source_disks_missing_on_a": true,
+    "backup_wall_seconds": 24.471,
+    "backup_timings_ms": {
+      "acquire_point_and_copies_ms": 272.8,
+      "mover_up_and_deploy_ms": 4614.1,
+      "stream_incl_plug_verify_ms": 18717.8,
+      "scan_parallel_ms": 17679.8,
+      "local_dedup_hash_store_ms": 1037.9,
+      "mover_close_and_remove_ms": 10.5,
+      "commit_manifest_ms": 16.4,
+      "cleanup_copies_and_point_ms": 523.5
+    },
+    "template_id": "dsk_369ecae361fc6579b9e4"
+  },
+  "step2_replicate_ssh22": {
+    "wall_seconds": 6.759,
+    "cli_output": {
+      "replicated": true,
+      "from": "/home/ubuntu/ov-dr-repo-a",
+      "to": "ubuntu@ov-dr-host-b:/home/ubuntu/ov-dr-repo-b"
+    }
+  },
+  "step3_verify_b": {
+    "right_passphrase_ok": true,
+    "wrong_passphrase_rc": 1,
+    "disks": [
+      {
+        "block_name": "boot",
+        "size": 1073741824,
+        "sha256_ok": true,
+        "sha256": "5026592ee3fc77b005d0fc32ecfbdd236920f7ce49bdcdff5364c63ab2f50cc5"
+      }
+    ]
+  },
+  "step4_tamper_and_heal_on_b": {
+    "tampered_chunk": "e247f6563d41a10f5861c7c752036ad6a614167253ceb49174b6d0a29654e58b",
+    "verify_rc_when_tampered": 1,
+    "heal_replicate_seconds": 6.145,
+    "verify_rc_after_heal": 0
+  },
+  "step5_restore_on_b_b_only_creds": {
+    "restored_machine_id": "mch_0402df9ef0e005eda4cd",
+    "restored_on_cluster_b": true,
+    "phase": "running",
+    "verified_before_boot": true,
+    "post_exec_ok": true,
+    "verify_stats": {
+      "zero_discarded_bytes": 1064304640,
+      "zero_written_bytes": 0,
+      "restored_nonzero_bytes": 9437184,
+      "verified_bytes": 1073741824
+    },
+    "virtax_env_keys": [
+      "VIRTAX_API",
+      "VIRTAX_API_KEY"
+    ],
+    "secret_exact_match": true,
+    "disk_ids": {
+      "boot": "dsk_17e7c700a5e15e393cb9"
+    }
+  },
+  "step6_restored_absent_on_a": {
+    "present_on_a": false
+  }
+}
