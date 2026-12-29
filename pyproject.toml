@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openvault-backup"
+version = "0.1.0"
+description = "Off-cluster deduplicated VM backups, cross-cluster disaster recovery, and forensic file rescue for Virtax"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "virtax==0.1.26",
+    "cryptography>=43",
+    "zstandard>=0.23",
+    "protobuf>=5",
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "grpcio-tools==1.86.1",
+    "hypothesis>=6",
+]
+
+[project.scripts]
+vbackup = "openvault.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"

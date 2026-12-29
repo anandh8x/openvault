@@ -1,0 +1,27 @@
+# Cluster state & secrets — NEVER commit
+.virtax-state/
+cluster.toml
+*.api-key
+.env
+.env.*
+*.pem
+*.key
+
+# Build & tool caches
+build/
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+state/
+*.raw
+*.img
+
+# OS / editor
+.DS_Store
+
+# Assistant agent config
+.qoder/
+.pytest_cache/

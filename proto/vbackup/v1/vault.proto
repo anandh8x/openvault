@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package vbackup.v1;
+
+option go_package = "github.com/anandh8x/openvault/internal/gen/vault;vault";
+
+enum Op {
+  OP_UNSPECIFIED = 0;
+  PROBE = 1;
+  INSPECT = 2;
+  OPEN_RO = 3;
+  OPEN_RW = 4;
+  READ = 5;
+  WRITE = 6;
+  ZERO = 7;
+  SYNC = 8;
+  CLOSE = 9;
+  MOUNT_RO = 10;
+  LIST = 11;
+  READ_FILE = 12;
+  UNMOUNT = 13;
+  CLOSE_ALL = 14;
+  SCAN = 15;
+  HASH = 16;
+}
+
+message Request {
+  uint64 seq = 1;
+  Op op = 2;
+  string handle = 3;
+  string block = 4;
+  string mount_id = 5;
+  uint64 offset = 6;
+  uint32 length = 7;
+  bytes data = 8;
+  uint32 partition = 9;
+  bytes path = 10;
+  uint64 expected_size = 11;
+  string fs = 12;
+}
+
+message PartitionInfo {
+  uint32 number = 1;
+  uint64 offset = 2;
+  uint64 size = 3;
+  string device = 4;
+  string fs_hint = 5;
+}
+
+message Entry {
+  bytes name = 1;
+  uint32 kind = 2;
+  uint64 size = 3;
+  uint32 mode = 4;
+  bytes symlink = 5;
+}
+
+message SparseChunk {
+  uint64 index = 1;
+  uint32 raw_len = 2;
+  bytes data = 3;
+}
+
+message Reply {
+  uint64 seq = 1;
+  string error = 2;
+  int32 errno = 3;
+  string info = 4;
+  string handle = 5;
+  string mount_id = 6;
+  uint64 size = 7;
+  uint64 capacity = 8;
+  uint32 length = 9;
+  bytes data = 10;
+  bool zero = 11;
+  string method = 12;
+  repeated PartitionInfo partitions = 13;
+  repeated Entry entries = 14;
+  uint64 next_offset = 15;
+  repeated SparseChunk chunks = 16;
+}
