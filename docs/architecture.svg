@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="OpenVault architecture diagram">
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f6f8fa; stroke: #1f2328; stroke-width: 1.6; rx: 10; }
+    .box-strong { fill: #eef4ff; stroke: #1f4fd8; stroke-width: 1.8; rx: 10; }
+    .box-pool { fill: #f4f1ff; stroke: #5b3fd6; stroke-width: 1.6; rx: 10; }
+    .t { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 15px; }
+    .h { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 17px; font-weight: 700; }
+    .m { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; fill: #1f2328; font-size: 12.5px; }
+    .muted { fill: #4b5563; }
+    .arrow { stroke: #1f2328; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+    .arrow-blue { stroke: #1f4fd8; stroke-width: 2.2; fill: none; marker-end: url(#arrB); }
+    .arrow-dash { stroke: #5b3fd6; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrP); }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .box { fill: #161b22; stroke: #adbac7; }
+      .box-strong { fill: #121d33; stroke: #6c9eff; }
+      .box-pool { fill: #1b1630; stroke: #a58aff; }
+      .t, .h, .m { fill: #e6edf3; }
+      .muted { fill: #9da7b3; }
+      .arrow { stroke: #adbac7; marker-end: url(#arrD); }
+      .arrow-blue { stroke: #6c9eff; }
+      .arrow-dash { stroke: #a58aff; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2328"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f4fd8"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b3fd6"/>
+    </marker>
+    <marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#adbac7"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="700" rx="0"/>
+
+  <!-- Title -->
+  <text class="h" x="30" y="36" font-size="20">OpenVault — off-cluster backup, cross-cluster DR, and dead-VM rescue on Virtax</text>
+
+  <!-- Controller -->
+  <rect class="box-strong" x="30" y="60" width="300" height="245"/>
+  <text class="h" x="46" y="88">vbackup controller (Python)</text>
+  <text class="t muted" x="46" y="110">Runs on host or operator machine</text>
+  <text class="m" x="46" y="136">• machine.capture / point.ready</text>
+  <text class="m" x="46" y="157">• disk.copy / disk.create / plug</text>
+  <text class="m" x="46" y="178">• fs.write + inside.exec (mover)</text>
+  <text class="m" x="46" y="199">• inside.tunnel (raw byte stream)</text>
+  <line x1="46" y1="214" x2="314" y2="214" stroke="#8c959f" stroke-width="0.8"/>
+  <text class="m" x="46" y="236">scrypt → master key (HKDF subkeys)</text>
+  <text class="m" x="46" y="257">256 KiB chunks: HMAC id, zstd,</text>
+  <text class="m" x="46" y="278">AES-256-GCM + AAD, commit last</text>
+
+  <!-- Control plane -->
+  <rect class="box-pool" x="430" y="60" width="340" height="160"/>
+  <text class="h" x="446" y="88">Virtax API + CoW pool</text>
+  <text class="m" x="446" y="114">Point (instant memory+CPU+disk snapshot)</text>
+  <text class="m" x="446" y="136">Disk.Copy of frozen point disks (CoW)</text>
+  <text class="m" x="446" y="158">Block serial = name (vb0, vb1, ...)</text>
+  <text class="m" x="446" y="180">Disk.Create pre-formats ext4 →</text>
+  <text class="m" x="446" y="200">BLKDISCARD writes pool zero-extents</text>
+
+  <!-- Mover microVM -->
+  <rect class="box" x="855" y="60" width="315" height="285"/>
+  <text class="h" x="871" y="88">Rescue mover microVM</text>
+  <text class="m muted" x="871" y="109">devices=[] (zero NICs, no guest IP)</text>
+  <rect class="box-strong" x="871" y="121" width="283" height="212" rx="7"/>
+  <text class="m" x="883" y="145">/tmp/vbackup-mover (Go static)</text>
+  <text class="m" x="883" y="166">127.0.0.1:17770 via Inside/Tunnel</text>
+  <line x1="883" y1="178" x2="1142" y2="178" stroke="#8c959f" stroke-width="0.8"/>
+  <text class="m" x="883" y="200">SCAN: 64 MiB spans, skips zero</text>
+  <text class="m" x="883" y="220">OPEN_RO / OPEN_RW / READ / WRITE</text>
+  <text class="m" x="883" y="240">ZERO → BLKDISCARD (0x1277)</text>
+  <text class="m" x="883" y="260">MOUNT_RO ext4/vfat (ro,noload)</text>
+  <text class="m" x="883" y="280">LIST / READ_FILE (openat2 BENEATH)</text>
+  <text class="m" x="883" y="300">HASH: sha256 on mover</text>
+  <text class="m" x="883" y="320">CLOSE_ALL / fdatasync</text>
+
+  <!-- Arrows top -->
+  <path class="arrow" d="M 330 120 L 428 120"/>
+  <path class="arrow" d="M 330 250 L 600 250 L 600 222"/>
+  <path class="arrow-blue" d="M 330 185 L 852 185"/>
+  <text class="m muted" x="585" y="176" fill="#1f4fd8">8 × Inside/Tunnel (64 MiB chunks over control channel)</text>
+  <path class="arrow-dash" d="M 772 110 L 852 110"/>
+  <text class="m muted" x="776" y="100">plug CoW</text>
+
+  <!-- Repo A -->
+  <rect class="box" x="30" y="420" width="360" height="245"/>
+  <text class="h" x="46" y="450">Repository A (file:// local disk / NFS)</text>
+  <text class="m" x="46" y="478">config.json            (scrypt salt, repo_id)</text>
+  <text class="m" x="46" y="500">chunks/&lt;hh&gt;/&lt;cid&gt;.bin     (immutable, deduped)</text>
+  <text class="m" x="46" y="522">snapshots/&lt;id&gt;.json.enc   (full logical manifest)</text>
+  <text class="m" x="46" y="544">commits/&lt;id&gt;.json        (written LAST)</text>
+  <line x1="46" y1="558" x2="374" y2="558" stroke="#8c959f" stroke-width="0.8"/>
+  <text class="m" x="46" y="580">• Atomic os.link + fsync(dir)</text>
+  <text class="m" x="46" y="600">• Self-contained manifests</text>
+  <text class="m" x="46" y="620">• Off-pool: survives host/pool loss</text>
+  <text class="m" x="46" y="640">• Works with only TCP/22 open</text>
+
+  <!-- Repo B -->
+  <rect class="box" x="810" y="420" width="360" height="115"/>
+  <text class="h" x="826" y="450">Repository B (on another server)</text>
+  <text class="m" x="826" y="478">Replicated over SSH port 22 only:</text>
+  <text class="m" x="826" y="500">tar --skip-old-files (missing objects only)</text>
+  <text class="m" x="826" y="521">→ heals deleted/corrupt objects from replica</text>
+
+  <!-- Restore / Rescue outcomes -->
+  <rect class="box-strong" x="810" y="565" width="360" height="105"/>
+  <text class="h" x="826" y="592">Cluster B (B-only API key)</text>
+  <text class="m" x="826" y="615">• restore → SHA-256 verified cold boot</text>
+  <text class="m" x="826" y="636">• rescue ls/get (ro,noload) / export .raw</text>
+  <text class="m" x="826" y="657">• reconcile → zero leaked temp resources</text>
+
+  <!-- Arrows bottom -->
+  <path class="arrow" d="M 180 307 L 180 418"/>
+  <path class="arrow-blue" d="M 392 500 L 806 500"/>
+  <text class="h" x="450" y="478">vbackup replicate</text>
+  <text class="m muted" x="440" y="499">SSH port 22 · tar --skip-old-files</text>
+  <text class="m muted" x="450" y="522">encrypted + authenticated objects</text>
+  <path class="arrow" d="M 990 537 L 990 562"/>
+  <path class="arrow" d="M 852 370 L 852 392 L 430 392 L 430 410"/>
+  <text class="m muted" x="455" y="383">CoW copies / target disks plug into mover</text>
+</svg>
